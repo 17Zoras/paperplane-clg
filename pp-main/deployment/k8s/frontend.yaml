@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: paperplane-web }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: paperplane-web } }
+  template:
+    metadata: { labels: { app: paperplane-web } }
+    spec:
+      containers:
+        - name: web
+          image: YOUR_REGISTRY/paperplane-web:latest
+          ports: [{ containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: paperplane-web }
+spec:
+  selector: { app: paperplane-web }
+  ports: [{ port: 80, targetPort: 80 }]
+  type: ClusterIP

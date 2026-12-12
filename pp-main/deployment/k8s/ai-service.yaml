@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: paperplane-model-demo }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: paperplane-model-demo } }
+  template:
+    metadata: { labels: { app: paperplane-model-demo } }
+    spec:
+      containers:
+        - name: model-api
+          image: YOUR_REGISTRY/paperplane-model-demo:latest
+          ports: [{ containerPort: 8000 }]
+          env:
+            - name: MODEL_NAME
+              value: paperplane-demo-placeholder
+            - name: MODEL_VERSION
+              value: "0.1.0"
+          readinessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 3 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 8 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: paperplane-model-demo }
+spec:
+  selector: { app: paperplane-model-demo }
+  ports: [{ port: 8000, targetPort: 8000 }]
