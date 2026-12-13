@@ -37,6 +37,22 @@ React Router keeps the existing page-style URLs: `/`, `/browse.html`, `/profile.
 - Cookie authentication should use the configured secure-cookie setting when deployed over HTTPS. CORS and rate limiting are configured in Express.
 - Multer checks the extension and MIME type allowlists, enforces a limit, assigns randomized names, and does not serve the upload directory publicly. 
 
+## Smart Match (in development)
+
+Smart Match is a planned AI feature that helps creators find the right freelancer. A creator describes what they need, and the system suggests the top matches with short reasons.
+
+**Status: in development. Not available in the app yet.**
+
+Planned design:
+
+- A Flask AI service (the starter is in `ai-service/`)
+- Express sends the request and freelancer profile data to the service
+- Hard rules, such as budget, are applied in code before ranking
+- An AI model ranks the remaining freelancers
+- Only the data needed for matching is shared; no emails or passwords
+
+Current state: `ai-service/` contains a starter skeleton (health check and placeholder endpoint). No trained model or AI API is connected, and it returns no real predictions yet.
+
 ## Syllabus map
 
 See `docs/syllabus-mapping.md` for a lecture/topic-by-topic mapping and clearly marked demonstration modules.
