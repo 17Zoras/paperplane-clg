@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: paperplane-api }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: paperplane-api } }
+  template:
+    metadata: { labels: { app: paperplane-api } }
+    spec:
+      containers:
+        - name: api
+          image: YOUR_REGISTRY/paperplane-api:latest
+          ports: [{ containerPort: 3000 }]
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "3000"
+            - name: MONGO_URI
+              valueFrom: { secretKeyRef: { name: paperplane-secrets, key: mongo-uri } }
+            - name: JWT_SECRET
+              valueFrom: { secretKeyRef: { name: paperplane-secrets, key: jwt-secret } }
+            - name: REDIS_URL
+              valueFrom: { secretKeyRef: { name: paperplane-secrets, key: redis-url, optional: true } }
+          readinessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/health, port: 3000 }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata: { name: paperplane-api }
+spec:
+  selector: { app: paperplane-api }
+  ports: [{ port: 3000, targetPort: 3000 }]
+  type: ClusterIP

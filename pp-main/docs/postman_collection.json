@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "PaperPlane API",
+    "_postman_id": "paperplane-syllabus-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "creatorEmail",
+      "value": "creator@example.com"
+    },
+    {
+      "key": "freelancerEmail",
+      "value": "freelancer@example.com"
+    },
+    {
+      "key": "password",
+      "value": "ChangeThisPassword123!"
+    },
+    {
+      "key": "gigId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Register creator (change email per run)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Creator\",\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{password}}\",\n  \"role\": \"creator\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Register freelancer (change email per run)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Freelancer\",\n  \"email\": \"{{freelancerEmail}}\",\n  \"password\": \"{{password}}\",\n  \"role\": \"freelancer\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Current session",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "List gigs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/gigs?status=all&page=1&limit=20"
+      }
+    },
+    {
+      "name": "List freelancers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/freelancers?sort=rating&page=1&limit=20"
+      }
+    },
+    {
+      "name": "Create gig (creator cookie required)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman demo gig\",\n  \"category\": \"editing\",\n  \"budget\": \"$250 flat\",\n  \"type\": \"One-off\",\n  \"desc\": \"A test listing created from Postman.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/gigs"
+      }
+    },
+    {
+      "name": "List authorized applications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/applications"
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout"
+      }
+    }
+  ]
+}
