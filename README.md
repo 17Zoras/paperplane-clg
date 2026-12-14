@@ -56,3 +56,10 @@ See `docs/syllabus-mapping.md` for a lecture/topic-by-topic mapping and clearly 
 ## Verify before deployment
 
 Run the smoke test steps in `docs/testing-checklist.md`; compare all screen sizes against the original site. The React component markup is a migration port using the original design system; always compare in browser because this environment cannot install dependencies or execute a full Vite build without registry access.
+
+## Contributors
+
+| Name | GitHub |
+|---|---|
+| Vishesh Khuriwal | [@Vishesh-Khuriwal](https://github.com/Vishesh-Khuriwal) |
+
